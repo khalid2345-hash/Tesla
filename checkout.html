@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tesla Premium Checkout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(0,0,0,0.8);
+    backdrop-filter:blur(20px);
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+    max-width:1300px;
+    margin:auto;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+.logo-icon{
+    color:#ff2d55;
+    font-size:2rem;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:white;
+    border:1px solid rgba(255,255,255,0.15);
+    padding:12px 24px;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* PAGE */
+
+.checkout-page{
+    padding:140px 20px 80px;
+}
+
+.page-title{
+    text-align:center;
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.page-subtitle{
+    text-align:center;
+    color:#aaa;
+    margin-bottom:60px;
+}
+
+.checkout-wrapper{
+    max-width:1300px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:35px;
+}
+
+/* FORM */
+
+.checkout-form{
+    background:#111;
+    padding:40px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.form-section{
+    margin-bottom:40px;
+}
+
+.form-section h2{
+    margin-bottom:25px;
+    font-size:1.5rem;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group.full{
+    grid-column:1/3;
+}
+
+label{
+    margin-bottom:10px;
+    color:#ccc;
+}
+
+input,
+select{
+    padding:16px;
+    background:#1a1a1a;
+    border:none;
+    border-radius:16px;
+    color:white;
+    font-size:1rem;
+    border:1px solid transparent;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:#ff2d55;
+}
+
+/* PAYMENT */
+
+.payment-methods{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.payment-card{
+    flex:1;
+    min-width:140px;
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.payment-card:hover{
+    transform:translateY(-5px);
+}
+
+.payment-card.active{
+    border-color:#ff2d55;
+    background:#241018;
+}
+
+.payment-info{
+    margin-top:25px;
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:20px;
+}
+
+.pay-box{
+    margin:20px 0;
+    padding:20px;
+    background:#111;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.08);
+    color:#ff2d55;
+    font-weight:600;
+    line-height:1.8;
+}
+
+/* SUMMARY */
+
+.order-summary{
+    background:#111;
+    padding:35px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.08);
+    height:fit-content;
+    position:sticky;
+    top:120px;
+}
+
+.order-summary h2{
+    margin-bottom:30px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    color:#ccc;
+}
+
+.total{
+    font-size:1.3rem;
+    color:white;
+    font-weight:700;
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:20px;
+}
+
+/* BUTTON */
+
+.pay-btn{
+    width:100%;
+    margin-top:35px;
+    padding:18px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff2d55,#7a00ff);
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.pay-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* SUCCESS */
+
+.success-box{
+    display:none;
+    text-align:center;
+    padding:140px 20px;
+}
+
+.success-box h1{
+    font-size:5rem;
+    margin-bottom:20px;
+}
+
+.success-box p{
+    color:#aaa;
+    margin-bottom:35px;
+}
+
+.home-btn{
+    text-decoration:none;
+    background:#ff2d55;
+    color:white;
+    padding:15px 35px;
+    border-radius:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+    .checkout-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .input-group.full{
+        grid-column:auto;
+    }
+
+    .page-title{
+        font-size:2.5rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <span>TESLA</span>
+        </div>
+
+        <a href="cart.html" class="back-btn">
+            ← Back To Cart
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- CHECKOUT -->
+
+<section class="checkout-page" id="checkoutPage">
+
+    <h1 class="page-title">
+        Secure Checkout
+    </h1>
+
+    <p class="page-subtitle">
+        Complete your Tesla order securely.
+    </p>
+
+    <div class="checkout-wrapper">
+
+        <!-- FORM -->
+
+        <div class="checkout-form">
+
+            <!-- PERSONAL -->
+
+            <div class="form-section">
+
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="John">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Doe">
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com">
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1234567890">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ADDRESS -->
+
+            <div class="form-section">
+
+                <h2>Shipping Address</h2>
+
+                <div class="form-grid">
+
+                    <div class="input-group full">
+                        <label>Street Address</label>
+                        <input type="text" id="address" placeholder="123 Tesla Avenue">
+                    </div>
+
+                    <div class="input-group">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="New York">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Country</label>
+
+                        <select id="country">
+                            <option>Nigeria</option>
+                            <option>United States</option>
+                            <option>Canada</option>
+                            <option>United Kingdom</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PAYMENT -->
+
+            <div class="form-section">
+
+                <h2>Payment Method</h2>
+
+                <div class="payment-methods">
+
+                    <div class="payment-card active"
+                    onclick="selectPayment('card',this)">
+                        💳 <br><br>
+                        Card
+                    </div>
+
+                    <div class="payment-card"
+                    onclick="selectPayment('paypal',this)">
+                        🅿️ <br><br>
+                        PayPal
+                    </div>
+
+                    <div class="payment-card"
+                    onclick="selectPayment('bank',this)">
+                        🏦 <br><br>
+                        Bank Transfer
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div id="cardInfo" class="payment-info">
+
+                    <div class="form-grid">
+
+                        <div class="input-group full">
+                            <label>Card Number</label>
+                            <input type="text" id="cardNumber"
+                            placeholder="1234 5678 9012 3456">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="expiry"
+                            placeholder="MM/YY">
+                        </div>
+
+                        <div class="input-group">
+                            <label>CVV</label>
+                            <input type="password" id="cvv"
+                            placeholder="123">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PAYPAL -->
+
+                <div id="paypalInfo"
+                class="payment-info"
+                style="display:none;">
+
+                    <h3>PayPal Payment Address</h3>
+
+                    <div class="pay-box">
+                        teslapayment@gmail.com
+                    </div>
+
+                    <label>Transaction ID</label>
+
+                    <input type="text"
+                    id="paypalRef"
+                    placeholder="Enter PayPal Transaction ID">
+
+                </div>
+
+                <!-- BANK -->
+
+                <div id="bankInfo"
+                class="payment-info"
+                style="display:none;">
+
+                    <h3>Bank Transfer Details</h3>
+
+                    <div class="pay-box">
+
+                        Bank: OPay <br>
+                        Account Name: Tesla Motors <br>
+                        Account Number: 1234567890
+
+                    </div>
+
+                    <label>Payment Reference</label>
+
+                    <input type="text"
+                    id="bankRef"
+                    placeholder="Enter Payment Reference">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div id="orderItems"></div>
+
+            <div class="summary-item">
+                <span>Subtotal</span>
+                <span id="subtotal">$0</span>
+            </div>
+
+            <div class="summary-item">
+                <span>Tax (10%)</span>
+                <span id="tax">$0</span>
+            </div>
+
+            <div class="summary-item total">
+                <span>Total</span>
+                <span id="total">$0</span>
+            </div>
+
+            <button class="pay-btn" onclick="placeOrder()">
+                Complete Purchase
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUCCESS -->
+
+<div class="success-box" id="successBox">
+
+    <h1>✅</h1>
+
+    <h2>Payment Successful</h2>
+
+    <p>
+        Your Tesla order has been submitted successfully.
+    </p>
+
+    <a href="index.html" class="home-btn">
+        Return Home
+    </a>
+
+</div>
+
+<script>
+
+/* =========================
+   CART DATA
+========================= */
+
+let cart =
+JSON.parse(localStorage.getItem("teslaCart")) || [];
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const orderItems =
+document.getElementById("orderItems");
+
+const payBtn =
+document.querySelector(".pay-btn");
+
+/* =========================
+   PAYMENT METHOD
+========================= */
+
+let selectedPayment = "card";
+
+/* =========================
+   SWITCH PAYMENT METHOD
+========================= */
+
+function selectPayment(method, element){
+
+    selectedPayment = method;
+
+    /* REMOVE ACTIVE CLASS */
+
+    document
+    .querySelectorAll(".payment-card")
+    .forEach(card => {
+
+        card.classList.remove("active");
+
+    });
+
+    /* ADD ACTIVE CLASS */
+
+    element.classList.add("active");
+
+    /* HIDE ALL PAYMENT BOXES */
+
+    document.getElementById("cardInfo")
+    .style.display = "none";
+
+    document.getElementById("paypalInfo")
+    .style.display = "none";
+
+    document.getElementById("bankInfo")
+    .style.display = "none";
+
+    /* SHOW SELECTED BOX */
+
+    if(method === "card"){
+
+        document.getElementById("cardInfo")
+        .style.display = "block";
+
+    }
+
+    if(method === "paypal"){
+
+        document.getElementById("paypalInfo")
+        .style.display = "block";
+
+    }
+
+    if(method === "bank"){
+
+        document.getElementById("bankInfo")
+        .style.display = "block";
+
+    }
+
+}
+
+/* =========================
+   RENDER CART ITEMS
+========================= */
+
+function renderCheckout(){
+
+    let subtotal = 0;
+
+    orderItems.innerHTML = "";
+
+    /* EMPTY CART */
+
+    if(cart.length === 0){
+
+        orderItems.innerHTML = `
+
+        <p style="color:#aaa;">
+            Your cart is empty.
+        </p>
+
+        `;
+
+    }
+
+    /* DISPLAY ITEMS */
+
+    cart.forEach(item => {
+
+        let qty = item.qty || 1;
+
+        let itemTotal =
+        item.price * qty;
+
+        subtotal += itemTotal;
+
+        orderItems.innerHTML += `
+
+        <div class="cart-item">
+
+            <div>
+
+                <h4>${item.name}</h4>
+
+                <small>
+                    Quantity: ${qty}
+                </small>
+
+            </div>
+
+            <strong>
+                $${itemTotal.toLocaleString()}
+            </strong>
+
+        </div>
+
+        `;
+
+    });
+
+    /* CALCULATE TOTALS */
+
+    let tax =
+    subtotal * 0.10;
+
+    let total =
+    subtotal + tax;
+
+    /* UPDATE UI */
+
+    document.getElementById("subtotal")
+    .innerText =
+    "$" + subtotal.toLocaleString();
+
+    document.getElementById("tax")
+    .innerText =
+    "$" + tax.toLocaleString();
+
+    document.getElementById("total")
+    .innerText =
+    "$" + total.toLocaleString();
+
+}
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+function placeOrder(){
+
+    /* =====================
+       GET FORM VALUES
+    ===================== */
+
+    const firstName =
+    document.getElementById("firstName")
+    .value.trim();
+
+    const lastName =
+    document.getElementById("lastName")
+    .value.trim();
+
+    const email =
+    document.getElementById("email")
+    .value.trim();
+
+    const phone =
+    document.getElementById("phone")
+    .value.trim();
+
+    const address =
+    document.getElementById("address")
+    .value.trim();
+
+    const city =
+    document.getElementById("city")
+    .value.trim();
+
+    const country =
+    document.getElementById("country")
+    .value;
+
+    /* =====================
+       FORM VALIDATION
+    ===================== */
+
+    if(
+        firstName === "" ||
+        lastName === "" ||
+        email === "" ||
+        phone === "" ||
+        address === "" ||
+        city === ""
+    ){
+
+        alert(
+            "Please fill all required fields."
+        );
+
+        return;
+
+    }
+
+    /* =====================
+       EMPTY CART CHECK
+    ===================== */
+
+    if(cart.length === 0){
+
+        alert(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+    /* =====================
+       PAYMENT VALIDATION
+    ===================== */
+
+    let paymentReference = "";
+
+    /* PAYPAL */
+
+    if(selectedPayment === "paypal"){
+
+        paymentReference =
+        document.getElementById("paypalRef")
+        .value.trim();
+
+        if(paymentReference === ""){
+
+            alert(
+                "Please enter PayPal transaction ID."
+            );
+
+            return;
+
+        }
+
+    }
+
+    /* BANK */
+
+    if(selectedPayment === "bank"){
+
+        paymentReference =
+        document.getElementById("bankRef")
+        .value.trim();
+
+        if(paymentReference === ""){
+
+            alert(
+                "Please enter payment reference."
+            );
+
+            return;
+
+        }
+
+    }
+
+    /* CARD */
+
+    if(selectedPayment === "card"){
+
+        const cardNumber =
+        document.getElementById("cardNumber")
+        .value.trim();
+
+        const expiry =
+        document.getElementById("expiry")
+        .value.trim();
+
+        const cvv =
+        document.getElementById("cvv")
+        .value.trim();
+
+        if(
+            cardNumber === "" ||
+            expiry === "" ||
+            cvv === ""
+        ){
+
+            alert(
+                "Please enter card details."
+            );
+
+            return;
+
+        }
+
+    }
+
+    /* =====================
+       BUTTON LOADING
+    ===================== */
+
+    payBtn.innerText =
+    "Processing...";
+
+    payBtn.disabled = true;
+
+    /* =====================
+       CREATE ORDER OBJECT
+    ===================== */
+
+    const order = {
+
+        customer:
+        firstName + " " + lastName,
+
+        email:email,
+
+        phone:phone,
+
+        address:
+        address + ", " +
+        city + ", " +
+        country,
+
+        paymentMethod:
+        selectedPayment,
+
+        paymentReference:
+        paymentReference,
+
+        items:cart,
+
+        total:
+        document.getElementById("total")
+        .innerText,
+
+        date:
+        new Date()
+        .toLocaleString()
+
+    };
+
+    /* =====================
+       SAVE ORDER
+    ===================== */
+
+    let orders =
+    JSON.parse(
+        localStorage.getItem("teslaOrders")
+    ) || [];
+
+    orders.push(order);
+
+    localStorage.setItem(
+
+        "teslaOrders",
+
+        JSON.stringify(orders)
+
+    );
+
+    /* =====================
+       CLEAR CART
+    ===================== */
+
+    localStorage.removeItem("teslaCart");
+
+    /* =====================
+       SUCCESS SCREEN
+    ===================== */
+
+    document.getElementById("checkoutPage")
+    .style.display = "none";
+
+    document.getElementById("successBox")
+    .style.display = "block";
+
+}
+
+/* =========================
+   START APP
+========================= */
+
+renderCheckout();
+
+</script>
+</body>
+</html>
